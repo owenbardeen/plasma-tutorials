@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plasma Interferometry | Measuring Electron Density</title>
+    <!-- GitHub Pages friendly, no external dependencies but using clean modern CSS -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f5f7fc;
+            color: #1a2c3e;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* container for readability */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* header / hero */
+        .hero {
+            background: linear-gradient(135deg, #0b2b3b 0%, #1b4f6e 100%);
+            color: white;
+            border-radius: 2rem;
+            padding: 2.5rem 2rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 85%;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #ffb74d;
+            color: #1a2c3e;
+            padding: 0.25rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+
+        /* card style */
+        .card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.8rem 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: transform 0.1s ease;
+            border: 1px solid #e9eef3;
+        }
+
+        .card h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #0f4c5f;
+            border-left: 5px solid #2c9ab3;
+            padding-left: 1rem;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin: 1.2rem 0 0.6rem 0;
+            color: #1e6f8c;
+        }
+
+        .card p, .card li {
+            color: #2c3e44;
+            font-size: 1.05rem;
+        }
+
+        .card ul, .card ol {
+            margin: 1rem 0 0.8rem 1.8rem;
+        }
+
+        .card li {
+            margin: 0.5rem 0;
+        }
+
+        /* figure and diagrams representation (visual using divs & flex) */
+        .interferometry-scheme {
+            background: #f0f4fa;
+            border-radius: 1rem;
+            padding: 1.2rem;
+            margin: 1.5rem 0;
+            text-align: center;
+            border: 1px solid #cfdfed;
+        }
+
+        .scheme-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .opt-element {
+            background: white;
+            border-radius: 0.8rem;
+            padding: 0.6rem 1rem;
+            font-weight: 600;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            border: 1px solid #cbdde9;
+            font-size: 0.9rem;
+        }
+
+        .beam-path {
+            font-family: monospace;
+            background: #2d3e50;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+        }
+
+        .formula {
+            background: #eef2f7;
+            font-family: 'Courier New', 'SF Mono', monospace;
+            font-size: 1.1rem;
+            padding: 0.8rem 1.2rem;
+            border-radius: 1rem;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-word;
+            border-left: 4px solid #2c9ab3;
+            margin: 1rem 0;
+        }
+
+        .highlight {
+            background: #f9eec1;
+            padding: 0.1rem 0.2rem;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+
+        .grid-two {
+            display: flex;
+            gap: 1.8rem;
+            flex-wrap: wrap;
+            margin: 1.2rem 0;
+        }
+
+        .grid-two > div {
+            flex: 1;
+            min-width: 220px;
+            background: #fafcff;
+            border-radius: 1rem;
+            padding: 1rem;
+            border: 1px solid #e2e8f0;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1.5rem;
+            border-top: 1px solid #dce5ec;
+            color: #5b7a8c;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 700px) {
+            .hero p {
+                max-width: 100%;
+            }
+            .card {
+                padding: 1.3rem;
+            }
+            .card h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <h1>🔬 Interferometry for Plasma Electron Density</h1>
+        <p>Measuring the invisible: how phase shifts reveal the heart of plasmas</p>
+        <div class="badge">Fusion · Astrophysics · Semiconductor processing</div>
+    </div>
+
+    <!-- Part 1: Brief reminder of how interferometry works -->
+    <div class="card">
+        <h2>✨ Reminder: What is interferometry?</h2>
+        <p>Interferometry exploits the <strong>wave nature of light</strong>. A coherent light beam (e.g., from a laser) is split into two paths: a <strong>reference beam</strong> and a <strong>probe beam</strong>. After traveling different optical paths, the beams recombine, and their relative phase difference creates an <strong>interference pattern</strong> (bright and dark fringes).</p>
+        <div class="interferometry-scheme">
+            <div class="scheme-row">
+                <span class="opt-element">🔦 Laser</span> ➔
+                <span class="opt-element">Beam splitter</span> ➔
+                <span class="opt-element">Reference arm</span>
+                <span class="opt-element">Probe arm</span>
+            </div>
+            <div class="scheme-row">
+                <span>↘️ Reference beam → Mirror</span>
+                <span>↙️ Probe beam → Through sample → Mirror</span>
+            </div>
+            <div class="scheme-row">
+                <span class="opt-element">🔄 Recombine at detector</span> ➔ <span class="beam-path">Interference fringes</span>
+            </div>
+            <p style="margin-top: 0.6rem; font-size: 0.9rem;"><em>Phase difference Δφ = 2π/λ · ΔL , where ΔL is the optical path difference.</em></p>
+        </div>
+        <p>If something changes the optical path length in the probe arm (refractive index or physical length), the interference fringes <strong>shift</strong>. By measuring fringe shifts, we retrieve tiny phase changes — down to fractions of a wavelength.</p>
+        <div class="formula">
+            Δφ = φ<sub>probe</sub> - φ<sub>ref</sub> = <span class="highlight">(2π / λ<sub>0</sub>) · ∫ (n(x) - 1) dl</span>
+        </div>
+        <p>Where λ<sub>0</sub> is the vacuum wavelength, n is the refractive index, and the integral is along the beam path. This is the basis for all quantitative interferometric measurements.</p>
+    </div>
+
+    <!-- Part 2: Using interferometry to measure index of refraction -->
+    <div class="card">
+        <h2>📏 Measuring refractive index of a medium</h2>
+        <p>When a light beam passes through a transparent medium of thickness <em>L</em> and refractive index <em>n</em>, the optical path length becomes <em>n·L</em> instead of vacuum path <em>L</em>. The phase shift relative to vacuum (or reference arm) is:</p>
+        <div class="formula">
+            Δφ = (2π / λ<sub>0</sub>) · (n - 1) · L
+        </div>
+        <p>By measuring Δφ (e.g., counting fringe shifts or using phase extraction algorithms), we solve for <em>n</em>:</p>
+        <div class="formula">
+            n = 1 + (Δφ · λ<sub>0</sub>) / (2π L)
+        </div>
+        <p>This principle is used in <strong>gas refractometry</strong>, <strong>material characterization</strong>, and even <strong>temperature/pressure sensing</strong> because n changes with density.</p>
+        <div class="grid-two">
+            <div>
+                <strong>🔹 Example: gas cell</strong><br>
+                Empty cell → reference fringe.<br>
+                Fill with gas → phase shift → Δφ ∝ (n_gas -1) → density.
+            </div>
+            <div>
+                <strong>🔹 High precision</strong><br>
+                Modern interferometers resolve ~λ/1000 phase shifts → detect index changes as small as 10<sup>-7</sup>.
+            </div>
+        </div>
+        <p>But what if the medium is <strong>not uniform</strong>? For a plasma, the refractive index varies along the beam due to free electrons — that’s where plasma interferometry shines.</p>
+    </div>
+
+    <!-- Part 3: Application to plasma electron density -->
+    <div class="card">
+        <h2>⚡ From refractive index to plasma electron density</h2>
+        <p>A plasma is an ionized gas containing free electrons and ions. For electromagnetic waves with frequency much higher than the plasma frequency (typical visible/IR lasers), the <strong>refractive index</strong> of a plasma is <strong>less than 1</strong> and given by the dispersion relation:</p>
+        <div class="formula">
+            n<sub>p</sub> = <span class="highlight">√(1 - ω<sub>p</sub><sup>2</sup> / ω<sup>2</sup>)</span>   &nbsp;≈&nbsp; 1 - (1/2)(ω<sub>p</sub><sup>2</sup>/ω<sup>2</sup>)  &nbsp; (for ω ≫ ω<sub>p</sub>)
+        </div>
+        <p>where ω = 2πc/λ (laser angular frequency), and <strong>ω<sub>p</sub></strong> is the plasma frequency:</p>
+        <div class="formula">
+            ω<sub>p</sub><sup>2</sup> = (n<sub>e</sub> e<sup>2</sup>) / (ε<sub>0</sub> m<sub>e</sub>)
+        </div>
+        <p>Hence, the refractive index depends directly on the <strong>electron density n<sub>e</sub></strong>. For a weakly relativistic, collisionless plasma:</p>
+        <div class="formula">
+            n<sub>p</sub> ≈ 1 - <span class="highlight">( n<sub>e</sub> e<sup>2</sup> λ<sub>0</sub><sup>2</sup> ) / (8π<sup>2</sup> ε<sub>0</sub> m<sub>e</sub> c<sup>2</sup> )</span>
+        </div>
+        <p>Often written in practical units (λ<sub>0</sub> in µm, n<sub>e</sub> in m<sup>-3</sup>):</p>
+        <div class="formula">
+            n<sub>p</sub> ≈ 1 -  <strong>4.46 × 10<sup>-22</sup> · n<sub>e</sub> · λ<sub>0</sub><sup>2</sup></strong>   (λ<sub>0</sub> in meters)
+        </div>
+        <p>Because (n<sub>p</sub> - 1) is negative and proportional to electron density, the phase shift measured by an interferometer becomes:</p>
+        <div class="formula">
+            Δφ = - (2π / λ<sub>0</sub>) · <span class="highlight">[ n<sub>e</sub> e<sup>2</sup> λ<sub>0</sub><sup>2</sup> / (8π<sup>2</sup> ε<sub>0</sub> m<sub>e</sub> c<sup>2</sup>) ]</span> · L<sub>eff</sub> 
+        </div>
+        <p>After simplification (integrating along the line-of-sight):</p>
+        <div class="formula">
+            Δφ = - <span class="highlight">( e<sup>2</sup> λ<sub>0</sub> / (4π ε<sub>0</sub> m<sub>e</sub> c<sup>2</sup>) )</span> · ∫ n<sub>e</sub>(l) dl
+        </div>
+        <p>Where ∫ n<sub>e</sub> dl is the <strong>line-integrated electron density</strong> (m<sup>-2</sup>). The minus sign indicates a phase <strong>lag</strong> (plasma is less dense optically). In practical units, using λ in µm, the phase shift in radians:</p>
+        <div class="formula">
+            Δφ [rad] = - 2.82 × 10<sup>-15</sup> · λ<sub>0</sub> [µm] · ∫ n<sub>e</sub> dl   (with ∫ n<sub>e</sub> dl in m<sup>-2</sup>)
+        </div>
+        <p>Thus, <strong>measuring Δφ gives us direct access to the chord-averaged electron density</strong>. For a plasma with cylindrical symmetry, Abel inversion yields the radial density profile n<sub>e</sub>(r).</p>
+    </div>
+
+    <!-- practical interferometer setups and challenges -->
+    <div class="card">
+        <h2>🔧 Practical plasma interferometry: setups & challenges</h2>
+        <p>Common interferometer configurations for plasma diagnostics:</p>
+        <ul>
+            <li><strong>Michelson interferometer</strong> — classic design, but vibration sensitive. Often used in laboratory plasmas.</li>
+            <li><strong>Mach-Zehnder interferometer</strong> — separate paths allow large probe volume, preferred for extended plasmas (tokamaks, laser plasmas).</li>
+            <li><strong>Heterodyne interferometer</strong> — uses two slightly different frequencies; phase measurement via beat note, extremely high noise immunity.</li>
+            <li><strong>Dispersive interferometer</strong> (two-color) — compensates for mechanical vibrations using two wavelengths to separate plasma phase from vibrations.</li>
+        </ul>
+        <div class="interferometry-scheme" style="background:#e6f0f9;">
+            <span style="font-weight: bold;">📡 Simplified Mach-Zehnder for plasma:</span>
+            <div class="scheme-row">
+                <span class="opt-element">Laser</span> → 
+                <span class="opt-element">BS1</span> → (Probe) <span class="opt-element">Plasma</span> → Mirror2 → <span class="opt-element">BS2</span> → Detector<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↳ (Reference) Mirror1 → &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↳
+            </div>
+            <p>Phase shift Δφ ∝ ∫n<sub>e</sub>dl . Fringe counting or quadrature detection yields density.</p>
+        </div>
+        <h3>⚠️ Challenges & solutions</h3>
+        <ul>
+            <li><strong>Vibrations & mechanical drifts:</strong> Use heterodyne techniques or active stabilization.</li>
+            <li><strong>Refraction in steep gradients:</strong> Short wavelength lasers (visible / UV) minimize beam bending.</li>
+            <li><strong>High density cut-off:</strong> When ω < ω<sub>p</sub> the probe beam is reflected. Use shorter λ (e.g., 532 nm, 266 nm, or THz for very high densities).</li>
+            <li><strong>Fringe jumps & fast dynamics:</strong> Fast digitizers and phase unwrapping algorithms.</li>
+        </ul>
+        <p>Despite challenges, interferometry remains the gold standard for <strong>non-intrusive electron density measurement</strong> in fusion plasmas (tokamaks, stellarators), laser-produced plasmas, and industrial plasma reactors.</p>
+    </div>
+
+    <!-- step-by-step summary: from phase to density profile -->
+    <div class="card">
+        <h2>📐 From phase shift to density profile: the recipe</h2>
+        <ol>
+            <li><strong>Measure phase shift Δφ(x,y)</strong> for a set of chords through the plasma (e.g., using an array detector or scanning the probe beam).</li>
+            <li><strong>Convert Δφ to line-integrated density</strong> using the formula:<br>
+                ∫ n<sub>e</sub> dl = <span class="highlight">Δφ / ( -2.82×10<sup>-15</sup> · λ<sub>0</sub> [µm] )</span> [m<sup>-2</sup>].
+            </li>
+            <li>If the plasma is <strong>axisymmetric</strong> (like a cylindrical discharge or spherical pinch), apply <strong>Abel inversion</strong> to recover the radial density profile n<sub>e</sub>(r).</li>
+            <li>For <strong>non‑axisymmetric</strong> plasmas, use <strong>tomographic reconstruction</strong> from multiple line-of-sight interferograms.</li>
+        </ol>
+        <div class="formula" style="background:#eef2f7;">
+            <strong>Example (typical fusion plasma)</strong><br>
+            λ = 532 nm (green), measured Δφ = 0.5 rad through plasma diameter L = 1 m.<br>
+            ∫ n<sub>e</sub> dl = 0.5 / (2.82×10<sup>-15</sup> · 0.532) ≈ 3.33×10<sup>20</sup> m<sup>-2</sup><br>
+            Average density ≈ ∫ n<sub>e</sub> dl / L = 3.33×10<sup>20</sup> m<sup>-3</sup> → typical tokamak core density.
+        </div>
+        <p>Real-time interferometry systems on fusion experiments like <strong>JET, KSTAR, or ITER</strong> use this principle to monitor plasma fueling and confinement.</p>
+    </div>
+
+    <!-- Interactive-like demo: simple phase vs density (no actual JS dependency, but informative table) -->
+    <div class="card">
+        <h2>📊 Quick reference: phase shift & electron density</h2>
+        <p>For a fixed path length L = 0.1 m (typical small-scale plasma) and λ = 633 nm (He-Ne laser):</p>
+        <div style="overflow-x: auto;">
+            <table style="width:100%; border-collapse: collapse; background: #ffffff; border-radius: 1rem;">
+                <thead style="background:#1b5a6e; color: white;">
+                    <tr><th style="padding: 10px; text-align: left;">n<sub>e</sub> (m<sup>-3</sup>)</th><th>Δφ (radians)</th><th>Fringe shift (Δφ/2π)</th></tr>
+                </thead>
+                <tbody>
+                    <tr style="border-bottom: 1px solid #cbdde9;"><td style="padding: 8px;">1×10<sup>18</sup></td><td style="padding: 8px;">≈ 0.005 rad</td><td style="padding: 8px;">~0.0008 fringe</td></tr>
+                    <tr style="border-bottom: 1px solid #cbdde9;"><td style="padding: 8px;">1×10<sup>19</sup></td><td style="padding: 8px;">≈ 0.05 rad</td><td style="padding: 8px;">~0.008 fringe</td></tr>
+                    <tr style="border-bottom: 1px solid #cbdde9;"><td style="padding: 8px;">5×10<sup>19</sup></td><td style="padding: 8px;">≈ 0.25 rad</td><td style="padding: 8px;">~0.04 fringe</td></tr>
+                    <tr style="border-bottom: 1px solid #cbdde9;"><td style="padding: 8px;">1×10<sup>20</sup></td><td style="padding: 8px;">≈ 0.50 rad</td><td style="padding: 8px;">~0.08 fringe</td></tr>
+                    <tr><td style="padding: 8px;">1×10<sup>21</sup> (high density)</td><td style="padding: 8px;">≈ 5.0 rad</td><td style="padding: 8px;">~0.8 fringe</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p style="margin-top: 1rem;"><small>* Values computed using Δφ = -2.82×10<sup>-15</sup> · λ(µm) · (n<sub>e</sub>·L). For λ = 0.633 µm, L=0.1 m. Note: very small phase shifts require heterodyne or high-resolution detection. Longer path lengths or shorter λ increase sensitivity.</small></p>
+        <p>Modern phase-sensitive detectors can resolve ~10<sup>-4</sup> rad, enabling measurements down to ~10<sup>17</sup> m<sup>-3</sup> for L ~10 cm.</p>
+    </div>
+
+    <!-- conclusion -->
+    <div class="card">
+        <h2>🔬 Summary & further perspectives</h2>
+        <p><strong>Interferometry</strong> provides a direct, absolute, and non-perturbing measurement of the plasma electron density by exploiting the phase shift induced by free electrons. The relationship n<sub>e</sub> ∝ Δφ is linear under typical conditions (ω >> ω<sub>p</sub>), making calibration straightforward. From small-scale RF plasmas to multi-million-degree fusion plasmas, interferometric systems are essential for understanding transport, stability, and heating.</p>
+        <p>Modern developments include <strong>far-infrared (FIR) lasers</strong> for larger phase shifts, <strong>dual-color techniques</strong> to eliminate mechanical noise, and <strong>fast framing cameras</strong> for 2D interferograms. As plasma physics pushes towards burning plasmas (ITER, SPARC), robust interferometry remains a cornerstone diagnostic.</p>
+        <div style="background:#eef2f7; border-radius: 1rem; padding: 0.8rem; margin-top: 1rem;">
+            📘 <strong>Key takeaway:</strong> Δφ [rad] = - (e² λ₀) / (4π ε₀ mₑ c²) × ∫ nₑ dl. <br>
+            Measure the phase → retrieve electron density line integral → know your plasma!
+        </div>
+    </div>
+
+    <footer>
+        <p>📄 Plasma interferometry explained — open educational resource. Derived from standard plasma diagnostics principles.</p>
+        <p style="margin-top: 0.3rem;">Fundamental constants: e = 1.602×10⁻¹⁹ C, mₑ = 9.109×10⁻³¹ kg, ε₀ = 8.854×10⁻¹² F/m, c = 2.998×10⁸ m/s.</p>
+    </footer>
+</div>
+</body>
+</html>
